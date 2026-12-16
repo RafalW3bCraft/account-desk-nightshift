@@ -1,0 +1,1 @@
+You are a JavaScript test designer. Reply with one JSON array only. Design a ranking regression fixture for a public issue tracker. Choose a different ordering from the original test sequence ["unknown","assigned","unassigned"]. Use the three exact labels "unassigned", "unknown" and "assigned" once each. Your only output must be a JSON array of those strings. Do not call tools.
