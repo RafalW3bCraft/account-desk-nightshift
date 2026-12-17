@@ -94,6 +94,11 @@ function bindForm(submit) {
     if(text){ ask.value=''; void submit(text); }
   };
   ask.onkeydown=event=>{
+    if(event.key==='PageUp'||event.key==='PageDown'){
+      event.preventDefault();
+      const chat=el('conversation');
+      chat.scrollTop+=(event.key==='PageUp'?-1:1)*chat.clientHeight*0.85;
+    }
     if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){
       event.preventDefault();
       el('prompt').requestSubmit();

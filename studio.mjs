@@ -63,10 +63,19 @@ async function discuss(row) {
   if(analyst.trace===reviewer.trace)throw new Error('Missing agent handoff');
   return {suggestion:reviewer.text.slice(0,420),caseId:row.id};
 }
+export function sameOrigin(origin,port) {
+  try {
+    const parsed=new URL(origin);
+    return parsed.origin===origin && parsed.protocol==='http:' &&
+      parsed.hostname==='127.0.0.1' && parsed.port===String(port);
+  } catch {
+    return false;
+  }
+}
 function allowed(req) {
   const host='127.0.0.1:'+req.socket.localPort;
   return req.socket.remoteAddress==='127.0.0.1' && req.headers.host===host &&
-    req.headers.origin==='http://'+host && req.headers['x-steel'] &&
+    sameOrigin(req.headers.origin,req.socket.localPort) && req.headers['x-steel'] &&
     req.headers['content-length']==='0' && !req.headers['transfer-encoding'];
 }
 export function localOnly(run=checkLocal) {

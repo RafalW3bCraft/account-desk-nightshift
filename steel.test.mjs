@@ -56,7 +56,7 @@ test('public dashboard never exposes local execution',async t=>{
   assert.equal((await fetch(url+'/studio.mjs')).status,404);
 });
 
-import {localOnly,findings} from './studio.mjs';
+import {localOnly,findings,sameOrigin} from './studio.mjs';
 test('studio accepts one fixed action only from its own local UI',async t=>{
   let calls=0;
   let release;
@@ -86,4 +86,12 @@ test('studio accepts one fixed action only from its own local UI',async t=>{
   assert.equal(calls,1);
   assert.throws(()=>findings([]));
   assert.equal(findings([{findings:['ranking']},{findings:[]}]),1);
+});
+test('local studio verifies a complete origin, including protocol and port',()=>{
+  const current='http://127.0.0.1:3030';
+  assert.equal(sameOrigin(current,3030),true);
+  for(const origin of [undefined,'null','file://','https://127.0.0.1:3030',
+    current+'/extra',current+'?query',current+'#extra',current+'0','http://localhost:3030']){
+    assert.equal(sameOrigin(origin,3030),false);
+  }
 });

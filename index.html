@@ -20,7 +20,7 @@
       <div class="brand"><span class="spark" aria-hidden="true">✦</span><h1 id="agentTitle">Steel</h1><span class="mode" id="mode">Evidence assistant</span></div>
       <button id="clear" type="button" title="Start a new conversation"><span aria-hidden="true">＋</span> New chat</button>
     </div>
-    <div id="conversation" tabindex="0" role="log" aria-label="Conversation with Steel" aria-relevant="additions" aria-live="polite">
+    <div id="conversation" role="log" aria-label="Conversation with Steel" aria-relevant="additions" aria-live="polite">
       <div id="welcome">
         <div class="orbit" aria-hidden="true"><i></i><i></i><i></i><b>✦</b></div>
         <h2>What should I <em>check?</em></h2>
@@ -31,7 +31,8 @@
       <div id="suggest" aria-label="Suggested questions"></div>
       <form id="prompt">
         <label class="visuallyHidden" for="ask">Message Steel</label>
-        <textarea id="ask" rows="2" maxlength="360" required placeholder="Ask Steel about a case or check…"></textarea>
+        <textarea id="ask" aria-describedby="keyHint" rows="2" maxlength="360" required placeholder="Ask Steel about a case or check…"></textarea>
+        <span id="keyHint" class="visuallyHidden">Page Up and Page Down scroll the conversation. Shift and Enter insert a line break.</span>
         <div class="formbar">
           <button type="button" id="verifyAll"><span aria-hidden="true">◇</span> Verify all</button>
           <button type="button" id="work" hidden>Run local checks</button>
