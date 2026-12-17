@@ -17,8 +17,8 @@ const fixture = {commits:[],issues:[
 const categories = rows => [...new Set(rows.flatMap(row => row.findings))];
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
-export async function run(dir, browser, root, baseline) {
-  const step = journal(dir);
+export async function run(dir, browser, root, baseline, onEvent) {
+  const step = journal(dir,onEvent);
   const snapshot = await step('snapshot', collect);
   const sources = ['action','agents','proof','collect','dispatch','driver','pins','probe','state','triage','workflow'].map(
     name => readFileSync(new URL('./'+name+'.mjs',import.meta.url),'utf8'));
@@ -47,6 +47,6 @@ export async function run(dir, browser, root, baseline) {
     controlledBefore:categories(before),
     controlledAfter:categories(controlled),
     testCondition:'An issue has unknown assignment alongside assigned and explicitly unassigned issues.'
-  });
+  },onEvent);
   return { at:snapshot.at, hash, live, before, controlled, proof, regression, analysis };
 }

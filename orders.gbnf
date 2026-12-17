@@ -1,0 +1,4 @@
+root ::= "[" (owned "," (free "," missing | missing "," free) | free "," (owned "," missing | missing "," owned)) "]"
+owned ::= "\"assigned\""
+free ::= "\"unassigned\""
+missing ::= "\"unknown\""

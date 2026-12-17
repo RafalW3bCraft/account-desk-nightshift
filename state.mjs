@@ -19,11 +19,12 @@ async function loadJournal(dir) {
   }
 }
 
-export function journal(dir) {
+export function journal(dir, onEvent) {
   const file = path.join(dir, 'journal.json');
   function log(key, event) {
     const row = JSON.stringify({at:new Date().toISOString(), key, event});
     fs.appendFileSync(path.join(dir, 'events.jsonl'), row + '\n', {mode:0o600});
+    onEvent?.({key,event});
     console.log(row);
   }
   return async function step(key, action) {

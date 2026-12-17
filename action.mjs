@@ -24,7 +24,7 @@ export async function requestPlan(finding) {
 export function validateOrder(text) {
   let order;
   try {
-    order = JSON.parse(text.trim().replace(/^```(?:json)?/,'').replace(/```$/,''));
+    order = JSON.parse(text.trim().replace(/^```(?:json|javascript)?/,'').replace(/```$/,''));
   } catch {
     return null;
   }
