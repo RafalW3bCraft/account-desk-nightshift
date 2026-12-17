@@ -2,19 +2,56 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101115"><title>Rootmind · Account Desk Night Shift</title>
-<link rel="stylesheet" href="/console.css"><script type="module" src="/client.mjs"></script>
+<meta name="theme-color" content="#0b0812"><title>Steel · Rootmind Night Shift</title>
+<link rel="stylesheet" href="/console.css"><link rel="stylesheet" href="/steel.css"><script type="module" src="/client.mjs"></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to report</a>
+<a class="skip" href="#main">Skip to workspace</a>
 <header><div class="wrap bar">
 <div class="identity"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M7 9 19 16V30M33 9 21 16M7 20l12 8 14-8M19 16V5"/><circle cx="7" cy="9" r="3"/><circle cx="33" cy="9" r="3"/><circle cx="20" cy="32" r="3"/></svg>Rootmind</div>
-<span class="product">Night Shift</span>
-<nav aria-label="Project"><a id="gate" href="https://sonarcloud.io/summary/overall?id=RafalW3bCraft_account-desk-nightshift&amp;branch=main">SonarQube <span id="gateText">↗</span></a>
+<span class="product">Night Shift</span><a class="workspaceLink" href="#workspace">Assistant</a><a class="workspaceLink" href="#morning">Report</a>
+<nav aria-label="Project"><a id="gate" href="https://sonarcloud.io/summary/overall?id=RafalW3bCraft_account-desk-nightshift&amp;branch=main">SonarQube <span id="gateText" aria-live="polite">↗</span></a>
 <a class="source" href="https://github.com/RafalW3bCraft/account-desk-nightshift">Repository ↗</a></nav>
 </div></header>
 <main class="wrap" id="main">
-<div class="heading"><div><p class="eyebrow">Account Desk &nbsp; / &nbsp; GitHub handoffs</p><h1>Morning report</h1></div>
+<div id="workspace" class="workspace">
+  <section class="agent" aria-labelledby="agentTitle">
+    <div class="agentbar">
+      <div class="brand"><span class="spark" aria-hidden="true">✦</span><h1 id="agentTitle">Steel</h1><span class="mode" id="mode">Evidence assistant</span></div>
+      <button id="clear" type="button" title="Start a new conversation"><span aria-hidden="true">＋</span> New chat</button>
+    </div>
+    <div id="conversation" tabindex="0" role="log" aria-label="Conversation with Steel" aria-relevant="additions" aria-live="polite">
+      <div id="welcome">
+        <div class="orbit" aria-hidden="true"><i></i><i></i><i></i><b>✦</b></div>
+        <h2>What should I <em>check?</em></h2>
+        <p id="intro">I can compare browser and MCP rankings, trace a restart or check the latest Sonar analysis.</p>
+      </div>
+    </div>
+    <div class="compose">
+      <div id="suggest" aria-label="Suggested questions"></div>
+      <form id="prompt">
+        <label class="visuallyHidden" for="ask">Message Steel</label>
+        <textarea id="ask" rows="2" maxlength="360" required placeholder="Ask Steel about a case or check…"></textarea>
+        <div class="formbar">
+          <button type="button" id="verifyAll"><span aria-hidden="true">◇</span> Verify all</button>
+          <button type="button" id="work" hidden>Run local checks</button>
+          <button type="submit" id="send" aria-label="Send message" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+        </div>
+      </form>
+      <div class="fineprint"><span id="privacy">Questions stay in this tab</span><span id="workStatus" role="status">Loading evidence</span></div>
+    </div>
+  </section>
+  <aside class="context" aria-label="Evidence for this conversation">
+    <div class="between"><h2>Evidence</h2><a href="#morning">Report ↓</a></div>
+    <div class="project"><span class="git" aria-hidden="true">⑂</span><div>account-desk<small>hackathon/nightshift-2026</small></div></div>
+    <div id="inspector" aria-live="polite"><p>Reading recorded checks…</p></div>
+    <div id="tools">
+      <button id="inspect" type="button" disabled>Inspect cases <span aria-hidden="true">↓</span></button>
+      <button id="export" type="button" disabled>Save brief <span aria-hidden="true">⇩</span></button>
+    </div>
+  </aside>
+</div>
+<div class="heading" id="morning"><div><p class="eyebrow">Account Desk &nbsp; / &nbsp; GitHub handoffs</p><h2 class="title">Morning report</h2></div>
 <button id="reload" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 8a6 6 0 1 0-.1 5M16 3v5h-5"/></svg>Refresh</button></div>
 <div role="status" id="status">Checking the published log…</div>
 <noscript>This dashboard needs JavaScript. The evidence is available in the <a href="https://github.com/RafalW3bCraft/account-desk-nightshift/tree/main/runs">public run folder</a>.</noscript>

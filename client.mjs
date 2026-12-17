@@ -1,3 +1,5 @@
+import {makeAssistant} from './steel-ui.mjs';
+import {gateLabel} from './display.mjs';
 const el=id=>document.getElementById(id);
 const text=(id,value)=>{el(id).textContent=value;};
 const create=(tag,value,className)=>{
@@ -99,13 +101,21 @@ async function read(url,timeout){
   return response.json();
 }
 
-async function showGate(){
+let requestNumber=0;
+async function showGate(number){
   const gate=await read('/api/gate',40000).catch(()=>null);
-  const pass=gate?.status==='OK'&&/^[a-f0-9]{40}$/.test(gate.revision);
-  el('gateText').classList.toggle('ok',pass);
-  text('gateText',pass?'✓ '+gate.revision.slice(0,7):'· Unverified ↗');
+  if(number!==requestNumber)return;
+  const label=gateLabel(gate);
+  el('gateText').classList.toggle('ok',label.startsWith('✓'));
+  text('gateText',label);
+  assistant.setGate(gate);
+  return gate;
 }
 async function reload(){
+  const number=++requestNumber;
+  assistant.reset('Loading evidence…');
+  el('gateText').classList.remove('ok');
+  text('gateText','· Checking');
   el('reload').disabled=true;
   el('report').hidden=true;
   text('status','Checking the published log…');
@@ -115,12 +125,14 @@ async function reload(){
     heading();
     activity();
     selectView(timeline);
+    assistant.ready(report);
     el('report').hidden=false;
     el('status').hidden=true;
     el('reload').lastChild.textContent='Refresh';
-    text('gateText','· Checking');
-    void showGate();
+    void showGate(number);
   }catch{
+    assistant.reset('Unavailable · retry below');
+    text('gateText',gateLabel(null));
     text('status','The report could not be verified. Retry or inspect the raw recovery log below.');
     el('reload').lastChild.textContent='Retry';
   }finally{
@@ -131,4 +143,22 @@ el('cases').onclick=()=>selectView(false);
 el('timeline').onclick=()=>selectView(true);
 el('filter').onchange=drawList;
 el('reload').onclick=reload;
+function inspect(answer) {
+  selectView(Boolean(answer?.proof));
+  if(answer?.proof){
+    el('filter').value='recovery';
+    drawList();
+  }
+  const index=report.replay.findIndex(row=>row.id===answer?.row?.id);
+  const item=el('list').children[index];
+  if(item){
+    item.open=true;
+    item.querySelector('summary').focus({preventScroll:true});
+    item.scrollIntoView({block:'center'});
+  }else{
+    el('filter').focus({preventScroll:true});
+    document.querySelector('.explorer').scrollIntoView();
+  }
+}
+const assistant=makeAssistant({inspect,getGate:()=>showGate(++requestNumber)});
 void reload();

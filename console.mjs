@@ -2,20 +2,25 @@ import {createServer} from 'node:http';
 import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {loadReport} from './evidence.mjs';
+import {dashboardGate} from './display.mjs';
 import {readGate} from './sonar.mjs';
 export {buildReport} from './evidence.mjs';
 
 const files=new Map([
   ['/', ['index.html','text/html']],
   ['/console.css',['console.css','text/css']],
+  ['/display.mjs',['display.mjs','text/javascript']],
+  ['/steel.css',['steel.css','text/css']],
+  ['/steel-ui.mjs',['steel-ui.mjs','text/javascript']],
+  ['/steel-core.mjs',['steel-core.mjs','text/javascript']],
   ['/client.mjs',['client.mjs','text/javascript']]
 ]);
 
-async function getGate(){
+async function readMain(){
   const url='https://api.github.com/repos/RafalW3bCraft/account-desk-nightshift/commits/main';
   const response=await fetch(url,{signal:AbortSignal.timeout(8000),redirect:'error'});
   if(!response.ok) throw new Error('GitHub main unavailable');
-  return readGate((await response.json()).sha);
+  return (await response.json()).sha;
 }
 
 function gateCache(){
@@ -24,7 +29,10 @@ function gateCache(){
   return ()=>{
     if(Date.now()>=expires){
       expires=Date.now()+60000;
-      request=getGate().catch(()=>({status:'unverified'}));
+      request=dashboardGate(process.env,readGate,readMain).catch(()=>{
+        expires=Date.now()+10000;
+        return {status:'unverified'};
+      });
     }
     return request;
   };
@@ -38,12 +46,15 @@ function send(res,code,body,type='application/json'){
   res.end(type==='application/json'?JSON.stringify(body):body);
 }
 
-export function serve(report=loadReport) {
+export function serve(report=loadReport,studio=null) {
   const gate=gateCache();
   return createServer(async(req,res)=>{
+    if(studio && req.url==='/api/work')return studio(req,res,send);
     if(req.method!=='GET') return send(res,405,{error:'Read only'});
     const path=req.url.split('?')[0];
     try {
+      if(studio && path==='/api/progress')return send(res,200,studio.progress());
+      if(path==='/api/mode')return send(res,200,{local:Boolean(studio)});
       if(path==='/healthz')return send(res,200,{ok:true});
       if(path==='/api/report')return send(res,200,report());
       if(path==='/api/gate')return send(res,200,await gate());

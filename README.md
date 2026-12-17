@@ -30,15 +30,29 @@ Open http://127.0.0.1:3000. Expand a case to review both browser widths alongsid
 
 For Render, use a Node web service with the build command `npm ci --ignore-scripts && npm run build`, start command `npm start`, and health check `/healthz`. The public process serves only the UI and read-only endpoints. Keep model credentials and the long-running job off that service. An idle, ephemeral service cannot guarantee an uninterrupted shift.
 
+## Work with Steel
+
+Steel is an interactive assistant for the Account Desk review. [Open Rootmind](https://rootmind-nightshift.onrender.com) or run the dashboard locally. Start with **Analyze drift**, type `compare bug`, then try `next case`, `why?` and **Inspect cases**. **Verify all** recomputes the recorded rankings and recovery sequence and requests the Sonar result. **Save brief** downloads a Markdown summary with links for review. Press Enter to send or Shift+Enter to insert a line break.
+
+The public assistant recognizes a limited set of questions in the browser. It uses the published evidence, keeps the conversation in memory and does not call a model. A refresh clears the conversation. The main badge on localhost refers to GitHub main. A deployed badge refers to the Render revision. Neither certifies local changes.
+
+### Private studio
+
+After setting up both target checkouts, Chromium, Tirion and the two local model servers described below, run `SHIFT_SPLIT_MODEL=1 npm run studio` in a dedicated development checkout. Visit http://127.0.0.1:3030 on that machine. Keep this port private. Never run the studio alongside an unattended job on the same runner.
+
+- Pick a case and choose **Ask Omega**. The analyst and reviewer receive the measured comparison for the selected ID. The reviewer gives a suggestion for human review. The model never sets a test outcome.
+- Choose **Run local checks** to verify the target files, build Night Shift, run its test suite against each checkout, collect a fresh public snapshot, exercise the two interfaces, replay a Tirion-designed regression and obtain an Omega review. Watch the status below the composer. Each click starts a fresh run and reports its local HTML path on success. An unavailable dependency or missing evidence stops verification.
+- Use the CLI for resumable jobs. The public server has no studio worker. Neither mode accepts shell commands or pushes code. Review and publish independently.
+
 ## Verify the runner
 
-[SonarQube Cloud on main](https://sonarcloud.io/summary/overall?id=RafalW3bCraft_account-desk-nightshift&branch=main) analyzes Night Shift automatically after a push. Account Desk is a separate project. The dashboard checks the public GitHub main revision and caches the gate lookup for up to a minute. Verify the exact checked-out revision after analysis finishes.
+[SonarQube Cloud on main](https://sonarcloud.io/summary/overall?id=RafalW3bCraft_account-desk-nightshift&branch=main) analyzes Night Shift automatically after a push. Account Desk is a separate project. Locally, the dashboard checks the current GitHub main revision. On Render it checks the deployed commit from `RENDER_GIT_COMMIT`. The badge says which revision it checked. Both paths require the same revision on SonarQube main. A deployment behind the latest analysis displays “Check unavailable”. Positive results are cached for up to one minute. After a failed lookup, wait ten seconds and select Refresh to try again. Verify the exact checked-out revision after analysis finishes.
 
 ```sh
 node sonar.mjs "$(git rev-parse HEAD)"
 ```
 
-The verifier reads public API data without credentials. It requires a matching revision, the default Sonar way gate and OK on that analysis ID. Overnight preflight passes the receipt to the Omega analyst and reviewer and logs the analysis ID. The first scan flagged Git lookup. Tirion proposed the fixed path. The runner now requires Git at `/usr/bin/git` on Linux. Its tests cover empty PATH, branch selection and pending files.
+The verifier reads public API data without credentials. It requires a matching revision, the default Sonar way gate and OK on that analysis ID. Overnight preflight passes the receipt to the Omega analyst and reviewer and logs the analysis ID. The verifier reads the analysis history before and after requesting the branch status, checks that the analysis ID stayed the same and matches the branch timestamp and commit to that analysis. The first scan flagged Git lookup. Tirion proposed the fixed path. The runner now requires Git at `/usr/bin/git` on Linux. Its tests cover empty PATH, branch selection and pending files.
 
 The optional NVIDIA NIM adapter uses `nvidia/nemotron-3-super-120b-a12b` for Omega. Leave `SHIFT_MODEL=local` unless a no-billing allowance is confirmed. To opt in on the private runner only, set `SHIFT_MODEL=nim`, `SHIFT_FREE_QUOTA=confirmed` and supply `NVIDIA_API_KEY` in protected environment settings. That flag records operator confirmation and cannot enforce a provider spending limit. NIM receives comparison summaries and agent review context. The Tirion test designer continues to use the local server. NIM has not been verified live.
 
