@@ -7,6 +7,8 @@ export async function requestPlan(finding) {
   }
 
   try {
+    const env = {...process.env,TIRION_OFFLINE:'1'};
+    delete env.NVIDIA_API_KEY;
     const result = await execFile('tirion', [
       '--mode', 'build',
       '--instructions-file','regression.md',
@@ -14,7 +16,7 @@ export async function requestPlan(finding) {
       '--prompt-permission-mode', 'fail-on-ask',
       '--max-output-tokens', '360',
       '--prompt', `Generate a new ${finding} test. Return only a JSON array with three elements in your preferred order, each of "assigned", "unknown", "unassigned" exactly once. No code or commentary.`
-    ], { timeout: 120000, env: {...process.env,TIRION_OFFLINE:"1"} });
+    ], { timeout: 120000, env });
     return validateOrder(result.stdout);
   } catch {
     throw new Error('Tirion failed. Check local model and CLI configuration.');

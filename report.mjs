@@ -47,7 +47,8 @@ export function render(result,events) {
     <title>Morning report · Account Desk Night Shift</title><style>${styles}</style>
     </head><body><header><div class="wrap"><div class="brand"><i aria-hidden="true"></i> ACCOUNT DESK &nbsp; / &nbsp; NIGHT SHIFT</div>
     <h1>Morning report</h1><p>Snapshot taken ${captured} UTC</p></div></header>
-    <main><section class="summary"><h2>Review the assignment rule</h2>
+    <main><section class="summary">
+    ${result.gate?.status==='OK' ? `<p>Runner gate checked on ${escape(result.gate.revision)} · <a href="https://sonarcloud.io/summary/overall?id=RafalW3bCraft_account-desk-nightshift&amp;branch=main">SonarQube Cloud</a></p>` : ''}<h2>Review the assignment rule</h2>
     <p>${aligned?'The change resolved a ranking difference in the controlled replay.':'Review the measured results before accepting the change.'}
     Missing assignment data gives no evidence that an issue needs an owner.</p>
     <a href="${repo}/compare/${baseline}...${candidate}">Inspect the change on GitHub →</a></section>

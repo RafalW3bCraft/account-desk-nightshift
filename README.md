@@ -14,7 +14,35 @@ The original target build succeeded. Its suite recorded 135 passes, 7 skips and 
 
 This new MIT project uses [Account Desk](https://github.com/RafalW3bCraft/account-desk) as a separate test target. Its code remains under its own terms. Any candidate changes stay on [the review branch](https://github.com/RafalW3bCraft/account-desk/tree/hackathon/nightshift-2026). No production deployment, account actions or automatic merges.
 
-Development tools include Tirion with local Qwen2.5-Coder via llama.cpp and Codex for planning, integration, review, testing and documentation. This work is in progress. The unattended run, SonarQube gate and final demo still require verification.
+Development tools include Tirion with local Qwen2.5-Coder via llama.cpp and Codex for planning, integration, review, testing and documentation. This work is in progress. The unattended run and final demo still require verification. Check the gate against the exact main revision.
+
+## Rootmind dashboard
+
+Run these commands with Node 24 in the Night Shift repository.
+
+```sh
+npm ci --ignore-scripts
+npm run build
+npm start
+```
+
+Open http://127.0.0.1:3000. Expand a case to review both browser widths alongside MCP. Choose Event log and filter by Recovery to see where the sample resumed. The dashboard reads a short December 17 recovery log and 32 separate controlled comparisons. It never starts a job or merges code. A missing report returns HTTP 503. The signed-out dashboard needs no account or API key.
+
+For Render, use a Node web service with the build command `npm ci --ignore-scripts && npm run build`, start command `npm start`, and health check `/healthz`. The public process serves only the UI and read-only endpoints. Keep model credentials and the long-running job off that service. An idle, ephemeral service cannot guarantee an uninterrupted shift.
+
+## Verify the runner
+
+[SonarQube Cloud on main](https://sonarcloud.io/summary/overall?id=RafalW3bCraft_account-desk-nightshift&branch=main) analyzes Night Shift automatically after a push. Account Desk is a separate project. The dashboard checks the public GitHub main revision and caches the gate lookup for up to a minute. Verify the exact checked-out revision after analysis finishes.
+
+```sh
+node sonar.mjs "$(git rev-parse HEAD)"
+```
+
+The verifier reads public API data without credentials. It requires a matching revision, the default Sonar way gate and OK on that analysis ID. Overnight preflight passes the receipt to the Omega analyst and reviewer and logs the analysis ID. The first scan flagged Git lookup. Tirion proposed the fixed path. The runner now requires Git at `/usr/bin/git` on Linux. Its tests cover empty PATH, branch selection and pending files.
+
+The optional NVIDIA NIM adapter uses `nvidia/nemotron-3-super-120b-a12b` for Omega. Leave `SHIFT_MODEL=local` unless a no-billing allowance is confirmed. To opt in on the private runner only, set `SHIFT_MODEL=nim`, `SHIFT_FREE_QUOTA=confirmed` and supply `NVIDIA_API_KEY` in protected environment settings. That flag records operator confirmation and cannot enforce a provider spending limit. NIM receives comparison summaries and agent review context. The Tirion test designer continues to use the local server. NIM has not been verified live.
+
+Development used ECC guidance for test-first design, API boundaries, browser verification and regression review. Tirion drafted changes with local Qwen. Codex corrected drafts, implemented the dashboard, integrated the runner and verified real API responses. The public gate reader operates separately from Tirion Vortex.
 
 ## Reproduce the check
 

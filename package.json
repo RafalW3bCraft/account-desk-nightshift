@@ -2,7 +2,9 @@
   "name": "account-desk-nightshift",
   "version": "0.1.0",
   "scripts": {
-    "test": "node --test *.test.mjs"
+    "test": "node --test *.test.mjs",
+    "start": "node console.mjs",
+    "build": "node build.mjs"
   },
   "license": "MIT",
   "type": "module",

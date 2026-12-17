@@ -57,6 +57,10 @@ export function checkWindow(rows,revision) {
   check(log.mode==='overnight' && !log.resumed && log.tirion==='verified','requires uninterrupted overnight evidence');
   check(!rows.some(row=>['error','failure'].includes(row.name)),'failed stages');
   check(/^[a-f0-9]{40}$/.test(revision) && log.revision===revision,'revision');
+  const gate=rows.find(row=>row.name==='sonar')?.payload;
+  check(gate?.status==='OK' && gate.project==='RafalW3bCraft_account-desk-nightshift' &&
+    gate.branch==='main' && gate.gate==='Sonar way' && gate.revision===revision &&
+    Boolean(gate.analysisId),'missing main gate');
   check(log.seconds>=21600 && log.duration>=21600000 && log.maxGap<=300000,'duration or unexplained gap');
   check(rows[0].at>='2026-12-16T18:31:00.000Z' && rows.at(-1).at<='2026-12-23T18:29:00.000Z','outside event');
   return log;

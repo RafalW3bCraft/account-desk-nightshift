@@ -1,5 +1,6 @@
 import {performance} from 'node:perf_hooks';
 import {mkdirSync,readFileSync,writeFileSync,renameSync,existsSync} from 'node:fs';
+import {readGate} from './sonar.mjs';
 import {identity} from './identity.mjs';
 import {preflight} from './receipt.mjs';
 import {run} from './workflow.mjs';
@@ -50,7 +51,13 @@ export async function runShift({db,browser,id,mode,dir}) {
     return;
   }
   try {
-    const result=await run(dir,browser,process.env.DESK_ROOT,process.env.DESK_BEFORE,stage=>event(db,'stage',stage));
+    let gate=null;
+    if(mode==='overnight'){
+      const revision=saved(db,'identity').revision;
+      gate=await readGate(revision);
+      event(db,'sonar',gate);
+    }
+    const result=await run(dir,browser,process.env.DESK_ROOT,process.env.DESK_BEFORE,stage=>event(db,'stage',stage),gate);
     report(dir,result);
     if(!saved(db,'verified')){
       const verified=preflight(result,mode);

@@ -1,14 +1,10 @@
-import {ChatCompletionsCompatibleProvider} from '@future-agi/omega-core';
+import {model} from './model.mjs';
 import {graph} from './graph.mjs';
 import {perform} from './perform.mjs';
 import {observe} from './observe.mjs';
 import {measureBatch} from './batch.mjs';
 import {readCase,finish,saved,persist,event} from './ledger.mjs';
 import {receipt} from './receipt.mjs';
-
-const model=new ChatCompletionsCompatibleProvider({
-  id:'local',model:'qwen2.5-coder-1.5b-instruct',baseUrl:process.env.SHIFT_SPLIT_MODEL==='1'?'http://127.0.0.1:9932/v1':'http://127.0.0.1:9931/v1'
-});
 
 export async function round(db,browser,index,size) {
   const input={index,size};
