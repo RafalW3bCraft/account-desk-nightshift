@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { journal } from './state.mjs';
+import { journal } from '../src/state.mjs';
 
 test('reopen reuses even a falsy value and retries a failed step', async t => {
   const dir = mkdtempSync(join(tmpdir(), 'nightshift-'));

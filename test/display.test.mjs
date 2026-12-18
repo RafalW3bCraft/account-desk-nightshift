@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {dashboardGate, gateLabel} from './display.mjs';
-import {readGate} from './sonar.mjs';
+import {dashboardGate, gateLabel} from '../public/display.mjs';
+import {readGate} from '../src/sonar.mjs';
 
 const noCall=()=>assert.fail('No request expected');
 const noEvidence='Check unavailable';

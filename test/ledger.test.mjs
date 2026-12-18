@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {mkdtempSync,rmSync,readFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {ledger,finish,readCase,persist,saved} from './ledger.mjs';
-import {exportLog} from './exportlog.mjs';
+import {ledger,finish,readCase,persist,saved} from '../src/ledger.mjs';
+import {exportLog} from '../src/exportlog.mjs';
 
 test('reopen after a duplicate transaction and export only the public projection',t=>{
   const dir=mkdtempSync(join(tmpdir(),'shift-'));

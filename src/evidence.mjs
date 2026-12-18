@@ -32,7 +32,7 @@ export function verifiedReplay(rows) {
 
 export function buildReport(rows) {
   const stats=inspectLog(rows);
-  const replay=verifiedReplay(JSON.parse(readFileSync(new URL('./replay.json',import.meta.url),'utf8')));
+  const replay=verifiedReplay(JSON.parse(readFileSync(new URL('../replay.json',import.meta.url),'utf8')));
   const events=rows.map(({name,seq,at,payload})=>({
     name,seq,at,stage:payload.key,action:payload.event,next:payload.next?.[0],caseId:payload.id
   }));
@@ -44,6 +44,6 @@ export function buildReport(rows) {
 }
 
 export function loadReport(){
-  const file=new URL('./runs/recovery-sample-2026-12-17.jsonl',import.meta.url);
+  const file=new URL('../runs/recovery-sample-2026-12-17.jsonl',import.meta.url);
   return buildReport(readFileSync(file,'utf8').trim().split('\n').map(JSON.parse));
 }

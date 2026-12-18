@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {modelConfig} from './model.mjs';
+import {modelConfig} from '../src/model.mjs';
 
 test('local inference by default and explicit validation for NVIDIA',()=>{
   assert.match(modelConfig({}).baseUrl,/9931/);

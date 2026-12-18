@@ -1,6 +1,7 @@
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {readdirSync,readFileSync} from 'node:fs';
+import {join} from 'node:path';
 import {baseline,candidate} from './pins.mjs';
 
 function git(...args) {
@@ -12,10 +13,24 @@ function git(...args) {
 }
 
 export function identity(mode) {
-  const names = readdirSync('.').filter(name=>/\.(mjs|css|json)$/.test(name) || name==='regression.md' || name==='orders.gbnf').sort();
+  const names=[];
+  function collect(directory,relative='') {
+    for(const entry of readdirSync(directory,{withFileTypes:true})) {
+      if(entry.isDirectory()) {
+        if(!['.git','.state','coverage','node_modules'].includes(entry.name)) {
+          collect(join(directory,entry.name),relative?relative+'/'+entry.name:entry.name);
+        }
+      } else if(entry.isFile() && (/\.(html|mjs|css|json)$/.test(entry.name) ||
+        ['regression.md','orders.gbnf'].includes(entry.name))) {
+        names.push(relative?relative+'/'+entry.name:entry.name);
+      }
+    }
+  }
+  collect('.');
+  names.sort();
   const hash=createHash('sha256');
   for(const name of names) {
-    const bytes=readFileSync(name);
+    const bytes=readFileSync(join('.',name));
     hash.update(JSON.stringify([name,bytes.length])).update(bytes);
   }
   const source = hash.digest('hex');

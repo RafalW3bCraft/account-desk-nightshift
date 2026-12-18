@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright-core';
-import {inspectPage,inspectMcp} from './probe.mjs';
+import {inspectPage,inspectMcp} from '../src/probe.mjs';
 
 const root = process.env.DESK_ROOT;
 const missing = {number:41, title:'Unknown'};

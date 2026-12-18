@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {measureBatch} from './batch.mjs';
-import {receipt} from './receipt.mjs';
+import {measureBatch} from '../src/batch.mjs';
+import {receipt} from '../src/receipt.mjs';
 
 test('retry an interrupted batch without repeating completed probes',async()=>{
   const store=new Map();

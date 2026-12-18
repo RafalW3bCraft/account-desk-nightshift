@@ -39,7 +39,7 @@ export function render(result,events) {
   const reused=new Set(events.filter(e=>e.event==='reuse').map(e=>e.key));
   const failures=events.filter(e=>e.event==='error').length;
   const link=sha=>`<a href="${repo}/commit/${sha}">${sha.slice(0,7)}</a>`;
-  const styles=readFileSync(new URL('./report.css',import.meta.url),'utf8');
+  const styles=readFileSync(new URL('../public/report.css',import.meta.url),'utf8');
   const captured=new Date(at).toISOString().replace('T',' ').slice(0,19);
   const aligned=outcome(findings(before),findings(controlled))==='Drift resolved';
   return `<!doctype html><html lang="en"><head><meta charset="UTF-8">

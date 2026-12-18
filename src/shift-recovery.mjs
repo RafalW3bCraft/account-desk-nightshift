@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 
 const id='test-'+randomUUID().slice(0,16);
 function attempt(interrupt) {
-  const child=spawn(process.execPath,['shift.mjs',id,'sample'],{stdio:['ignore','pipe','inherit']});
+  const child=spawn(process.execPath,['src/shift.mjs',id,'sample'],{stdio:['ignore','pipe','inherit']});
   const lines=createInterface({input:child.stdout});
   lines.on('line',line=>{
     console.log(line);
