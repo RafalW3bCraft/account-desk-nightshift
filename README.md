@@ -161,3 +161,19 @@ llama-server -m "$MODEL" -a qwen2.5-coder-1.5b-instruct --host 127.0.0.1 --port 
 ```
 
 Export `SHIFT_SPLIT_MODEL=1` in the test terminal. Tirion chooses among four input orders with known ownership first. The grammar constrains the test input only. Both the browser and MCP must compute their own results. The Omega analyst and reviewer use the unrestricted local model on port 9932. Sample mode records an invalid proposal for review so that crash recovery can still be tested. Overnight mode requires a valid proposal and a passing replay.
+
+### Before starting an unattended run
+
+Keep Tirion's home and configuration in an owner-only directory. On a shared mount, check the actual permissions after creating the directory. If the mount grants write access to other users, put the private configuration under your own home directory instead.
+
+On a cold two-core runner the first local prompt took about 125 seconds. Rootmind allows 120 seconds for the regression request. With the local servers running and Tirion configured for port 9931, try a separate recommendation prompt from the clean checkout before launching the shift.
+
+```sh
+TIRION_OFFLINE=1 tirion --mode build --instructions-file regression.md \
+  --deny-tool '*' --prompt-permission-mode fail-on-ask --max-output-tokens 360 \
+  --prompt 'Generate a new recommendation test. Return only a JSON array with three elements in your preferred order, each of "assigned", "unknown", "unassigned" exactly once. No code or commentary.'
+git status --porcelain
+node --test test/overnight.test.mjs
+```
+
+The status command should print nothing. The test reads the included recovery log and checks that the overnight verifier rejects it. The warm-up and this test are separate from the timed run. The shift makes its own ranking request and validates the result in Chromium. Leave the runner alone until it exits.
