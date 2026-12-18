@@ -27,7 +27,11 @@ export function identity(mode) {
     }
   }
   collect('.');
-  names.sort();
+  // Preserve UTF-16 path order across locales so the same tree hashes identically.
+  names.sort((a,b)=>{
+    if(a===b)return 0;
+    return a<b ? -1 : 1;
+  });
   const hash=createHash('sha256');
   for(const name of names) {
     const bytes=readFileSync(join('.',name));
