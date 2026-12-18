@@ -1,4 +1,8 @@
-# Account Desk Night Shift
+# Rootmind Night Shift
+
+[Open Steel](https://rootmind.cv/) · [Recovery sample](runs/recovery-sample-2026-12-17.jsonl)
+
+Use **Auto-check** to verify the report and SonarQube immediately and repeat every three or four hours while this tab stays open. Pausing stops future checks. Sleeping browsers catch up when the tab becomes active. Closing or reloading the page ends the schedule. These read-only verifications are independent of the private Omega runner.
 
 Which issue needs a maintainer first? Night Shift checks whether Account Desk's public browser and MCP handoffs recommend the same next step when they see the same GitHub data.
 
@@ -32,7 +36,7 @@ For Render, use a Node web service with the build command `npm ci --ignore-scrip
 
 ## Work with Steel
 
-Steel is an interactive assistant for the Account Desk review. [Open Rootmind](https://rootmind-nightshift.onrender.com) or run the dashboard locally. Start with **Analyze drift**, type `compare bug`, then try `next case`, `why?` and **Inspect cases**. **Verify all** recomputes the recorded rankings and recovery sequence and requests the Sonar result. **Save brief** downloads a Markdown summary with links for review. Press Enter to send or Shift+Enter to insert a line break.
+Steel is an interactive assistant for the Account Desk review. [Open Rootmind](https://rootmind.cv/) or run the dashboard locally. Start with **Analyze drift**, type `compare bug`, then try `next case`, `why?` and **Inspect cases**. **Verify all** recomputes the recorded rankings and recovery sequence and requests the Sonar result. **Save brief** downloads a Markdown summary with links for review. Press Enter to send or Shift+Enter to insert a line break.
 
 The public assistant recognizes a limited set of questions in the browser. It uses the published evidence, keeps the conversation in memory and does not call a model. A refresh clears the conversation. The main badge on localhost refers to GitHub main. A deployed badge refers to the Render revision. Neither certifies local changes.
 

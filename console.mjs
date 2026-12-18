@@ -17,7 +17,7 @@ const files=new Map([
 ]);
 
 async function readMain(){
-  const url='https://api.github.com/repos/RafalW3bCraft/account-desk-nightshift/commits/main';
+  const url='https://api.github.com/repos/RafalW3bCraft/rootmind-nightshift/commits/main';
   const response=await fetch(url,{signal:AbortSignal.timeout(8000),redirect:'error'});
   if(!response.ok) throw new Error('GitHub main unavailable');
   return (await response.json()).sha;

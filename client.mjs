@@ -149,7 +149,14 @@ function inspect(answer) {
     el('filter').value='recovery';
     drawList();
   }
-  const index=report.replay.findIndex(row=>row.id===answer?.row?.id);
+  const selected=answer?.row;
+  const filtered=selected && answer.ids?.length>1 && answer.ids.length<report.replay.length;
+  if(filtered){
+    el('filter').value=selected.label;
+    drawList();
+  }
+  const rows=filtered?report.replay.filter(row=>row.label===selected.label):report.replay;
+  const index=rows.findIndex(row=>row.id===selected?.id);
   const item=el('list').children[index];
   if(item){
     item.open=true;
@@ -160,5 +167,5 @@ function inspect(answer) {
     document.querySelector('.explorer').scrollIntoView();
   }
 }
-const assistant=makeAssistant({inspect,getGate:()=>showGate(++requestNumber)});
+const assistant=makeAssistant({inspect,readReport:()=>read('/api/report',9000),getGate:()=>showGate(++requestNumber)});
 void reload();

@@ -19,6 +19,7 @@ export function auditRows(rows) {
 
 const actions=[
  ['review',/\b(push|merge|deploy|publish|shell|delete|commit|write|force|execute)\b/],
+ ['schedule',/\b(schedule|scheduled|scheduling|auto[ -]?check[s]?|automatic checks|pause checks|stop checks|every [0-9]+ hours?)\b/],
  ['verify',/\b(submit|submission|ready|verify all|verify everything|audit|all checks|full check|autopilot)\b/],
  ['recovery',/\b(resume|recovery|restart|recovered|crash|kill|sigkill|handoff|logs?|traces?|omega|timeline|hours?)\b/],
  ['gate',/\b(sonar|sonarqube|gate|quality)\b/],
@@ -94,6 +95,7 @@ export function respond(text,report,gate,previous) {
   const query=intent(text);
   const {action}=query;
   if(action==='review')return {action,body:'I can inspect the proposed change and prepare a review brief. Publishing, merging and deployment require a maintainer. No repository changes made.'};
+  if(action==='schedule')return {action,body:'In Evidence, choose an interval and select Start auto-check. I check the published report and SonarQube in this tab until you pause or reload. This does not start the private Omega runner.'};
   if(action==='help')return {action,body:'Try “debug case 322528”, “compare p1”, “check recovery” or “verify all”. I use the evidence in this report.'};
   if(action==='gate')return {action,body:gateMessage(gate)};
   if(action==='recovery'||action==='verify'){

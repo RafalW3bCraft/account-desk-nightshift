@@ -78,3 +78,8 @@ textarea::placeholder{color:#aea2c2}
 @media(max-width:930px){.workspace{grid-template-columns:minmax(0,1fr)}.context{padding:20px}.project{margin:15px 0}.workspaceLink{display:none}.context .metric{padding:10px 0}}
 @media(max-width:580px){.workspace{margin-top:15px;gap:14px}.agentbar{padding:11px 13px}.mode{display:none}.agent h1{font-size:20px}.compose{padding:0 12px 12px}#conversation{padding:12px 15px;height:315px}#welcome p{font-size:14px}.orbit{height:87px;width:96px}#suggest{gap:5px}#suggest button,#verifyAll,#work{font-size:12px;padding:7px 9px}.fineprint{font-size:10px}textarea{font-size:16px}.message{font-size:14px}.context{padding:17px}.primary{font-size:14px}}
 .fineprint{flex-wrap:wrap}#workStatus{overflow-wrap:anywhere}.message p{white-space:pre-wrap}
+.schedule{border-top:1px solid var(--line);padding-top:12px;margin-top:14px;font-size:14px}
+.schedule select{font-size:13px;margin:0;min-height:36px;max-width:65%;padding:7px}
+#toggleAuto{width:100%;margin:9px 0;background:#382054;border-color:#814eb5;color:#faf5ff}
+#toggleAuto:hover{background:#4c2878}
+#autoState{display:block;color:var(--muted);overflow-wrap:anywhere;font-size:12px}

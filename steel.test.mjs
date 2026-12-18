@@ -95,3 +95,12 @@ test('local studio verifies a complete origin, including protocol and port',()=>
     assert.equal(sameOrigin(origin,3030),false);
   }
 });
+
+test('scheduling is distinct from recovery and never claims to start a runner',()=>{
+  for(const request of ['schedule automatic checks every 3 hours','auto-check','schedule','pause checks']){
+    assert.equal(intent(request).action,'schedule');
+    assert.match(ask(request).body,/this tab/);
+  }
+  assert.equal(intent('show six hours of logs').action,'recovery');
+  assert.equal(intent('schedule a push').action,'review');
+});

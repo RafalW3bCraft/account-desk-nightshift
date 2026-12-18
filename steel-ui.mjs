@@ -114,12 +114,54 @@ function bindForm(submit) {
   }).catch(()=>{el('work').hidden=true;});
 }
 
-export function makeAssistant({inspect,getGate}) {
+function scheduleChecks(check,available) {
+  const picker=el('interval'), button=el('toggleAuto');
+  let next=0, timer, running=false, last='';
+  function show() {
+    const time=new Date(next).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+    el('autoState').textContent=next?last+' · Next '+time+' in this tab':'Off · Checks run in this tab only';
+  }
+  async function tick(){
+    if(!next || running || Date.now()<next)return;
+    clearTimeout(timer);
+    if(!available()){
+      timer=setTimeout(tick,5000);
+      return;
+    }
+    running=true;
+    el('autoState').textContent='Checking report and gate…';
+    try {
+      last=await check();
+    } catch {
+      last='Check unavailable';
+    } finally {
+      running=false;
+      if(next){
+        const delay=Number(picker.value)*3600000;
+        next=Date.now()+delay;
+        timer=setTimeout(tick,delay);
+      }
+      show();
+    }
+  }
+  button.onclick=()=>{
+    clearTimeout(timer);
+    next=next?0:Date.now();
+    picker.disabled=Boolean(next);
+    button.textContent=next?'Pause auto-check':'Start auto-check';
+    show();
+    void tick();
+  };
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)void tick();});
+}
+
+export function makeAssistant({inspect,getGate,readReport}) {
   let report,gate,last;
   let busy=false;
   function controls() {
     const disabled=busy||!report;
     for(const item of document.querySelectorAll('.workspace button, #ask'))item.disabled=disabled;
+    el('interval').disabled=disabled||el('toggleAuto').textContent==='Pause auto-check';
     el('send').disabled=disabled||!el('ask').value.trim();
     el('reload').disabled=busy;
   }
@@ -154,7 +196,7 @@ export function makeAssistant({inspect,getGate}) {
     status(local?'Running local checks…':'Checking…','busy');
     try{
       const result=local?await runPrivate(local):await answer(text);
-      if(result.action && result.action!=='help')last=result;
+      if(result.action && !['help','schedule'].includes(result.action))last=result;
       message(result.body);
       status(result.error?'Check failed':'Ready',result.error?'error':'ready');
     }catch{
@@ -171,6 +213,14 @@ export function makeAssistant({inspect,getGate}) {
   el('inspect').onclick=()=>inspect(last);
   el('export').onclick=()=>download(report,gate,last);
   bindForm(submit);
+  scheduleChecks(async()=>{
+    const data=await readReport();
+    const audit=auditRows(data.replay);
+    verifyRecovery(data);
+    const receipt=await getGate();
+    const label=gateLabel(receipt);
+    return audit.after+' of '+audit.total+' differ · '+label;
+  },()=>Boolean(report)&&!busy);
   return {
     reset(label){
       report=null;
