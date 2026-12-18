@@ -4,7 +4,7 @@ import {randomUUID} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {loadReport} from './evidence.mjs';
-import {respond} from './steel-core.mjs';
+import {respond} from '../public/steel-core.mjs';
 import {serve} from './console.mjs';
 import {baseline,candidate,checkPin} from './pins.mjs';
 
@@ -12,7 +12,7 @@ const execute=promisify(execFile);
 async function suite(root,original) {
   const env={...process.env,DESK_ROOT:root,DESK_BASELINE:original?'1':'0'};
   delete env.NVIDIA_API_KEY;
-  const {stdout}=await execute(process.execPath,['--test','--test-reporter=tap','*.test.mjs'],{env,timeout:120000});
+  const {stdout}=await execute(process.execPath,['--test','--test-reporter=tap','test/*.test.mjs'],{env,timeout:120000});
   const count=Number(stdout.match(/^# pass (\d+)$/m)?.[1]);
   if(!count || !/^# skipped 0$/m.test(stdout))throw new Error('Incomplete suite');
   return count;
@@ -37,7 +37,7 @@ export async function checkLocal(progress) {
   checkPin(process.env.DESK_BEFORE,baseline);
   checkPin(process.env.DESK_ROOT,candidate);
   progress('Building Night Shift');
-  await execute(process.execPath,['build.mjs'],{timeout:60000});
+  await execute(process.execPath,['src/build.mjs'],{timeout:60000});
   progress('Testing the original');
   const original=await suite(process.env.DESK_BEFORE,true);
   progress('Testing the review branch');
@@ -46,7 +46,7 @@ export async function checkLocal(progress) {
   progress('Running browser probes, Tirion and Omega');
   const env={...process.env,DESK_BASELINE:'0'};
   delete env.NVIDIA_API_KEY;
-  await execute(process.execPath,['cli.mjs',id],{timeout:360000,env});
+  await execute(process.execPath,['src/cli.mjs',id],{timeout:360000,env});
   progress('Checking the journal');
   return {...summarize(id),original,review};
 }

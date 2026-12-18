@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {continuity} from './continuity.mjs';
+import {continuity} from '../src/continuity.mjs';
 
 test('sequence, time and restart checks reject invalid chronology',()=>{
   const one={seq:1,at:new Date(5000).toISOString()};

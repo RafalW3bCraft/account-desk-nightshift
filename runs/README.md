@@ -6,4 +6,4 @@ The run used the source files published in [04b065e](https://github.com/RafalW3b
 
 The sample tested eight controlled cases. The analyst finished before shutdown. After restart, Omega resumed at the reviewer. Each case ID occurs once. The final seconds field covers only the comparison loop in the resumed process. Use the first and last timestamps for the whole session.
 
-From the project root, inspect the log with `node check-log.mjs runs/recovery-sample-2026-12-17.jsonl`. Run `node shift-recovery.mjs` in a separate test checkout to reproduce the interruption. See the project README for local model setup.
+From the project root, inspect the log with `node src/check-log.mjs runs/recovery-sample-2026-12-17.jsonl`. Run `node src/shift-recovery.mjs` in a separate test checkout to reproduce the interruption. See the project README for local model setup.

@@ -1,4 +1,4 @@
-import { classify } from './triage.mjs';
+import { classify } from '../src/triage.mjs';
 import assert from 'node:assert/strict';
 
 const page = {
@@ -22,7 +22,7 @@ test('flag filtering, incomplete results, stale exports and diverging ranks',()=
   assert.deepEqual(classify(page,{...mcp,href:null},issues),['recommendation']);
 });
 
-import { outcome } from './triage.mjs';
+import { outcome } from '../src/triage.mjs';
 test('withhold a clean outcome on missing evidence or persistent drift',()=>{
   assert.equal(outcome([],[]),'Aligned');
   assert.equal(outcome(['ranking'],[]),'Drift resolved');

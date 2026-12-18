@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {verifyRows,verifyReport} from './facts.mjs';
+import {verifyRows,verifyReport} from '../src/facts.mjs';
 
 test('missing viewports and contradictory comparisons never count as alignment',()=>{
   const choice={ids:[],href:null};

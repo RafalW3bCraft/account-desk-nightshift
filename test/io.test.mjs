@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {lock} from './bind.mjs';
-import {project} from './collect.mjs';
+import {lock} from '../src/bind.mjs';
+import {project} from '../src/collect.mjs';
 
 test('only ranking fields survive projection',()=>{
   const privateText='DO NOT STORE';
@@ -27,7 +27,7 @@ test('reject overlapping runs and release on close',t=>{
   lock(dir)();
 });
 
-import {validateOrder} from './action.mjs';
+import {validateOrder} from '../src/action.mjs';
 test('a Tirion proposal must be a novel, bounded issue permutation',()=>{
   assert.equal(validateOrder('arbitrary output'),null);
   assert.equal(validateOrder('["assigned","assigned","unknown"]'),null);

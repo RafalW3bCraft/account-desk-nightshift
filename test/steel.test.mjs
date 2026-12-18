@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {loadReport} from './evidence.mjs';
-import {intent,auditRows,verifyRecovery,respond} from './steel-core.mjs';
-import {serve} from './console.mjs';
+import {loadReport} from '../src/evidence.mjs';
+import {intent,auditRows,verifyRecovery,respond} from '../public/steel-core.mjs';
+import {serve} from '../src/console.mjs';
 
 const report=loadReport();
 const ask=(q,last)=>respond(q,report,null,last);
@@ -56,7 +56,7 @@ test('public dashboard never exposes local execution',async t=>{
   assert.equal((await fetch(url+'/studio.mjs')).status,404);
 });
 
-import {localOnly,findings,sameOrigin} from './studio.mjs';
+import {localOnly,findings,sameOrigin} from '../src/studio.mjs';
 test('studio accepts one fixed action only from its own local UI',async t=>{
   let calls=0;
   let release;

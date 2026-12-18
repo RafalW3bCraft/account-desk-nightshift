@@ -2,10 +2,10 @@
   "name": "rootmind-nightshift",
   "version": "0.1.0",
   "scripts": {
-    "test": "node --test *.test.mjs",
-    "studio": "node studio.mjs",
-    "start": "node console.mjs",
-    "build": "node build.mjs"
+    "test": "node --test test/*.test.mjs",
+    "studio": "node src/studio.mjs",
+    "start": "node src/console.mjs",
+    "build": "node src/build.mjs"
   },
   "license": "MIT",
   "type": "module",

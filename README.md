@@ -20,6 +20,15 @@ This new MIT project uses [Account Desk](https://github.com/RafalW3bCraft/accoun
 
 Development tools include Tirion with local Qwen2.5-Coder via llama.cpp and Codex for planning, integration, review, testing and documentation. This work is in progress. The unattended run and final demo still require verification. Check the gate against the exact main revision.
 
+## Project layout
+
+- `src/` contains the Node.js application, command-line tools and server.
+- `test/` contains the Node.js test suite.
+- `public/` contains browser assets served by the dashboard.
+- `runs/` contains published run evidence. Private state and generated reports stay under `.state/`.
+
+Run commands from the repository root so evidence paths and runner state resolve consistently.
+
 ## Rootmind dashboard
 
 Run these commands with Node 24 in the Night Shift repository.
@@ -53,7 +62,7 @@ After setting up both target checkouts, Chromium, Tirion and the two local model
 [SonarQube Cloud on main](https://sonarcloud.io/summary/overall?id=RafalW3bCraft_account-desk-nightshift&branch=main) analyzes Night Shift automatically after a push. Account Desk is a separate project. Locally, the dashboard checks the current GitHub main revision. On Render it checks the deployed commit from `RENDER_GIT_COMMIT`. The badge says which revision it checked. Both paths require the same revision on SonarQube main. A deployment behind the latest analysis displays “Check unavailable”. Positive results are cached for up to one minute. After a failed lookup, wait ten seconds and select Refresh to try again. Verify the exact checked-out revision after analysis finishes.
 
 ```sh
-node sonar.mjs "$(git rev-parse HEAD)"
+node src/sonar.mjs "$(git rev-parse HEAD)"
 ```
 
 The verifier reads public API data without credentials. It requires a matching revision, the default Sonar way gate and OK on that analysis ID. Overnight preflight passes the receipt to the Omega analyst and reviewer and logs the analysis ID. The verifier reads the analysis history before and after requesting the branch status, checks that the analysis ID stayed the same and matches the branch timestamp and commit to that analysis. The first scan flagged Git lookup. Tirion proposed the fixed path. The runner now requires Git at `/usr/bin/git` on Linux. Its tests cover empty PATH, branch selection and pending files.
@@ -91,9 +100,9 @@ llama-server -m "$MODEL" -a qwen2.5-coder-1.5b-instruct --host 127.0.0.1 --port 
 Install [Tirion](https://www.tirioncode.com/docs/) and configure its build role for the same local model. Use a private workspace. Model output can be wrong. Only measured results drive the comparisons.
 
 ```sh
-node cli.mjs morning-1
-node check-report.mjs .state/morning-1/report.html
-node recovery.mjs
+node src/cli.mjs morning-1
+node src/check-report.mjs .state/morning-1/report.html
+node src/recovery.mjs
 ```
 
 A run name identifies a single snapshot. Repeat the first command after a failure. Use a new name to collect fresh data. The separate recovery command uses a unique run, kills its own process when the reviewer starts and verifies the journal after restarting. Never run this during a qualifying unattended job on the same workspace.
@@ -113,9 +122,9 @@ The basic CLI is a single-snapshot diagnostic. Run names are local to a workspac
 Use the same environment and local model as above. The shift runner combines the live snapshot and Tirion regression check with Omega's native workflow runner. Run these from the repository root in a separate test checkout.
 
 ```sh
-node shift.mjs example sample
-node check-report.mjs .state/shift-example/report.html
-node shift-recovery.mjs
+node src/shift.mjs example sample
+node src/check-report.mjs .state/shift-example/report.html
+node src/shift-recovery.mjs
 ```
 
 The sample tests eight controlled inputs. Each includes a pull request and seven issues competing for five places. Labels, assignment state and source order affect the result. For every case the measure tool calls the real MCP implementation and replays the same input in Chromium at 375 and 1280 pixels. It compares top-five order and source links, checks membership and tries to export stale data. Only the initial public snapshot comes from GitHub.
@@ -125,17 +134,17 @@ Omega runs a measure tool, an analyst and a reviewer in sequence. The analyst se
 A separate continuous run needs a dedicated, persistent Linux machine with a local model and a fresh, clean main checkout at origin/main. Run the command below only when the machine can stay awake for the entire job. The runner targets 365 minutes of continuous comparison after preflight, in batches of 32. It never sleeps to extend the run. It stops early with an error if it exhausts the finite input set. A failed preflight requires review. Do not use a resumed run as uninterrupted evidence.
 
 ```sh
-node shift.mjs first-night overnight
+node src/shift.mjs first-night overnight
 ```
 
-Keep the private database and agent output in .state/. See runs/first-night.jsonl for ordered public events and .state/shift-first-night/report.html for the local report. Inspect the log before publication. Each case ID is reproducible with scenario(id) from matrix.mjs. The input space has 322,560 distinct combinations. This is a capacity bound. Only rows in the actual log count as tested. Checkpoint records identify the next node and batch records contain both agent trace IDs. GitHub credentials, raw API responses and model prose are excluded from the exported log.
+Keep the private database and agent output in .state/. See runs/first-night.jsonl for ordered public events and .state/shift-first-night/report.html for the local report. Inspect the log before publication. Each case ID is reproducible with scenario(id) from src/matrix.mjs. The input space has 322,560 distinct combinations. This is a capacity bound. Only rows in the actual log count as tested. Checkpoint records identify the next node and batch records contain both agent trace IDs. GitHub credentials, raw API responses and model prose are excluded from the exported log.
 
 ### Inspect the evidence
 
 ```sh
-node check-log.mjs runs/example.jsonl
-node check-log.mjs runs/first-night.jsonl "$(git rev-parse HEAD)"
-node compare.mjs 322528 32
+node src/check-log.mjs runs/example.jsonl
+node src/check-log.mjs runs/first-night.jsonl "$(git rev-parse HEAD)"
+node src/compare.mjs 322528 32
 ```
 
 Without a revision, the log reader checks chronology, case identities, per-batch counts and distinct agent traces. Supply the original runner commit to also require the event window, six hours, an uninterrupted overnight run, a verified Tirion proposal and no unexplained gap over five minutes. The gap threshold is a project safeguard. A consistent log alone cannot prove absence of human intervention. It never certifies SonarQube.

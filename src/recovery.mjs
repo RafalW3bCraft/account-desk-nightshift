@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 
 function launch(runName, interrupt) {
-  const child = spawn(process.execPath, ['cli.mjs', runName], {
+  const child = spawn(process.execPath, ['src/cli.mjs', runName], {
     stdio: ['ignore', 'pipe', 'inherit']
   });
   let stdout = '';

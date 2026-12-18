@@ -2,18 +2,18 @@ import {createServer} from 'node:http';
 import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {loadReport} from './evidence.mjs';
-import {dashboardGate} from './display.mjs';
+import {dashboardGate} from '../public/display.mjs';
 import {readGate} from './sonar.mjs';
 export {buildReport} from './evidence.mjs';
 
 const files=new Map([
-  ['/', ['index.html','text/html']],
-  ['/console.css',['console.css','text/css']],
-  ['/display.mjs',['display.mjs','text/javascript']],
-  ['/steel.css',['steel.css','text/css']],
-  ['/steel-ui.mjs',['steel-ui.mjs','text/javascript']],
-  ['/steel-core.mjs',['steel-core.mjs','text/javascript']],
-  ['/client.mjs',['client.mjs','text/javascript']]
+  ['/', ['../public/index.html','text/html']],
+  ['/console.css',['../public/console.css','text/css']],
+  ['/display.mjs',['../public/display.mjs','text/javascript']],
+  ['/steel.css',['../public/steel.css','text/css']],
+  ['/steel-ui.mjs',['../public/steel-ui.mjs','text/javascript']],
+  ['/steel-core.mjs',['../public/steel-core.mjs','text/javascript']],
+  ['/client.mjs',['../public/client.mjs','text/javascript']]
 ]);
 
 async function readMain(){

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {scenario,limit} from './matrix.mjs';
+import {scenario,limit} from '../src/matrix.mjs';
 
 test('distinct controlled cases cover ties, labels, PR filtering and top five cutoff',()=>{
   const uniqueIssues = new Set();
